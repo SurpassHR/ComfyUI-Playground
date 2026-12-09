@@ -145,16 +145,38 @@ async def deprecation_warning(request: web.Request, handler):
     return response
 
 
+COMPRESSIBLE_CONTENT_TYPES = {
+    "application/javascript",
+    "application/json",
+    "application/manifest+json",
+    "image/svg+xml",
+    "text/css",
+    "text/html",
+    "text/javascript",
+    "text/plain",
+}
+
+
 @web.middleware
 async def compress_body(request: web.Request, handler):
-    accept_encoding = request.headers.get("Accept-Encoding", "")
-    response: web.Response = await handler(request)
-    if not isinstance(response, web.Response):
+    response: web.StreamResponse = await handler(request)
+    if not isinstance(response, (web.Response, web.FileResponse)):
         return response
-    if response.content_type not in ["application/json", "text/plain"]:
+    content_type = response.content_type
+    if isinstance(response, web.FileResponse):
+        content_type = mimetypes.guess_type(request.path)[0]
+    if content_type:
+        content_type = content_type.split(";", 1)[0]
+    if content_type not in COMPRESSIBLE_CONTENT_TYPES:
         return response
-    if response.body and "gzip" in accept_encoding:
-        response.enable_compression()
+    if response.status in (204, 206, 304):
+        return response
+    body = getattr(response, "body", None)
+    if isinstance(body, (bytes, bytearray)) and len(body) > 256 * 1024:
+        # Compress large bodies off the event loop.
+        response._zlib_executor_size = 256 * 1024
+    response.enable_compression()
+    response.headers.setdefault("Vary", "Accept-Encoding")
     return response
 
 

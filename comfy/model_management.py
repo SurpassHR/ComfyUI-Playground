@@ -2322,3 +2322,8 @@ def throw_exception_if_processing_interrupted():
         if interrupt_processing:
             interrupt_processing = False
             raise InterruptProcessingException()
+
+def is_directml_enabled():
+    return False
+
+lowvram_available = True

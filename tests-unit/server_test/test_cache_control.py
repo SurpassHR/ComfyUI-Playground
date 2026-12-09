@@ -5,7 +5,13 @@ from aiohttp import web
 from aiohttp.test_utils import make_mocked_request
 from typing import Dict, Any
 
-from middleware.cache_middleware import cache_control, ONE_HOUR, ONE_DAY, IMG_EXTENSIONS
+from middleware.cache_middleware import (
+    cache_control,
+    IMG_EXTENSIONS,
+    ONE_DAY,
+    ONE_HOUR,
+    ONE_YEAR,
+)
 
 pytestmark = pytest.mark.asyncio  # Apply asyncio mark to all tests
 
@@ -28,17 +34,38 @@ CACHE_SCENARIOS = [
     },
     # JavaScript/CSS scenarios
     {
-        "name": "js_no_store",
+        "name": "js_no_cache",
         "path": "/script.js",
         "status": 200,
-        "expected_cache": "no-store",
+        "expected_cache": "no-cache",
         "should_have_header": True,
     },
     {
-        "name": "css_no_store",
+        "name": "css_no_cache",
         "path": "/styles.css",
         "status": 200,
-        "expected_cache": "no-store",
+        "expected_cache": "no-cache",
+        "should_have_header": True,
+    },
+    {
+        "name": "hashed_js_immutable",
+        "path": "/assets/app-CLcCIyhV.js",
+        "status": 200,
+        "expected_cache": f"public, max-age={ONE_YEAR}, immutable",
+        "should_have_header": True,
+    },
+    {
+        "name": "hashed_css_immutable",
+        "path": "/assets/main-Cpb1Mzcl.css",
+        "status": 200,
+        "expected_cache": f"public, max-age={ONE_YEAR}, immutable",
+        "should_have_header": True,
+    },
+    {
+        "name": "hashed_asset_404_no_cache",
+        "path": "/assets/missing-CLcCIyhV.js",
+        "status": 404,
+        "expected_cache": "no-cache",
         "should_have_header": True,
     },
     {
