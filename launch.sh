@@ -55,7 +55,7 @@ KREA2_NODES=(
     Comfyui_PDuse                       # PD_ShowText
     Comfyui_TTP_Toolset                 # TTP_Image_Assy / TTP_Image_Tile_Batch / TTP_Tile_image_size
     Goohaitools-comfyui                 # 数学运算_孤海
-    comfyui-custom-scripts              # ShowText|pysssss
+    ComfyUI-Custom-Scripts              # ShowText|pysssss
     comfyui-impact-pack                 # FaceDetailer / SAMLoader
     comfyui-impact-subpack              # UltralyticsDetectorProvider
     comfyui-krea2-conditioning          # ConditioningKrea2Rebalance
@@ -88,7 +88,7 @@ REQUIRED_NODES=(
     comfyui-artius-browser
     RES4LYF
     ComfyUI-MOSS-Image-Ostris-Edit
-    comfyui-wd14-tagger
+    ComfyUI-WD14-Tagger
     ComfyUI-NO8D-controls
     ComfyUI-Spectrum-MOSS
     ComfyUI-MOSS-Merge-Presets
@@ -154,6 +154,7 @@ if [ -z "$params" ]; then
         --disable-cuda-malloc \
         --preview-method "$PREVIEW_METHOD" \
         --cache-ram 40 \
+        --enable-compress-response-body \
         --disable-xformers \
         --disable-pinned-memory \
         --output-directory /media/hr/Data/GeneratedImages \
@@ -167,6 +168,7 @@ else
         --preview-method "$PREVIEW_METHOD" \
         --async-offload \
         --cache-ram \
+        --enable-compress-response-body \
         --output-directory /media/hr/Data/GeneratedImages
 fi
 
