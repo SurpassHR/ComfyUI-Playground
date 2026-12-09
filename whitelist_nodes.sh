@@ -1,6 +1,7 @@
 # 由 whitelist_from_workflow.py 生成，供 launch.sh source
 # 重新生成：python whitelist_from_workflow.py <工作流...> --write whitelist_nodes.sh
 WHITELIST_NODES=(
+    ComfyUI-StrataControl
     CRT-Nodes
     ComfyUI-CacheDiT
     ComfyUI-ConditioningKrea2Rebalance
@@ -35,7 +36,7 @@ WHITELIST_NODES=(
     comfyui-krea2-conditioning
     comfyui-krea2edit
     comfyui-logicutils
-    comfyui-videohelpersuite
+    ComfyUI-VideoHelperSuite
     comfyui-vrgamedevgirl
     comfyui_tinyterranodes
     derfuu_comfyui_moddednodes
