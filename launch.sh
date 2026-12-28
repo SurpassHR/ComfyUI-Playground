@@ -98,6 +98,11 @@ REQUIRED_NODES=(
     selflift-Avatar
     ComfyUI-YCNodes-MiniMax-H3
     ComfyUI-H3-Multishot
+    ComfyUI-MM-1Frame
+    rgthree-comfy
+    liteca-comfyui
+    ComfyUI-Custom-Scripts
+    ComfyUI-LoRA-Merge
 )
 
 # 优先使用 whitelist_from_workflow.py 生成的白名单文件；文件不存在时用上面手写的两组
